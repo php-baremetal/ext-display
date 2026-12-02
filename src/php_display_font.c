@@ -33,7 +33,7 @@ typedef struct {
 
 static inline font_object *font_from(zend_object *o)
 {
-    return (font_object *)((char *)o - XtOffsetOf(font_object, std));
+    return (font_object *)((char *)o - offsetof(font_object, std));
 }
 
 static const struct display_font_entry *s_default;
@@ -187,7 +187,7 @@ void display_font_class_register(void)
     display_font_ce->ce_flags |= ZEND_ACC_FINAL | ZEND_ACC_NOT_SERIALIZABLE;
     display_font_ce->create_object = font_create;
     memcpy(&font_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    font_handlers.offset = XtOffsetOf(font_object, std);
+    font_handlers.offset = offsetof(font_object, std);
     font_handlers.clone_obj = NULL;
 
     s_default = font_find("default", 7);

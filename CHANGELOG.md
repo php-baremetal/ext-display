@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: builds with PHP 8.6, which removed `XtOffsetOf()`: the sources use C's `offsetof()` instead ("implicit declaration of function 'XtOffsetOf'" on PHP 8.6).
+
 ## 1.2.0
 
 - Added: the `display-surface` option (bool, default `true`, `PHPBM_OPTION_DISPLAY_SURFACE`). `false`: a driver
